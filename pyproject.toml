@@ -1,0 +1,45 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.backends._legacy:_Backend"
+
+[project]
+name = "rate-limit-guard"
+version = "1.0.0"
+description = "Cross-process API rate limiting for Python — proactive throttle, reactive cooldown, escalating backoff, token budgets."
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.8"
+authors = [
+    {name = "Robert (VroomNASCAR)", email = "robmac05@users.noreply.github.com"},
+]
+keywords = ["rate-limiting", "api", "throttle", "cooldown", "nvidia-nim", "nous-portal", "llm", "429"]
+classifiers = [
+    "Development Status :: 5 - Production/Stable",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: POSIX :: Linux",
+    "Operating System :: MacOS :: MacOS X",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.8",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Software Development :: Libraries :: Python Modules",
+    "Topic :: System :: Networking",
+]
+
+[project.optional-dependencies]
+test = ["pytest>=7.0"]
+dev = ["pytest>=7.0", "pytest-xdist"]
+
+[project.urls]
+Homepage = "https://github.com/VroomNASCAR/rate-limit-guard"
+Issues = "https://github.com/VroomNASCAR/rate-limit-guard/issues"
+
+[tool.setuptools.packages.find]
+include = ["rate_limit_guard*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
